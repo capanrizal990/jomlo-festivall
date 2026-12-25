@@ -1,0 +1,66 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: #14213d; background: #fff; line-height: 1.6; }
+header, section, footer { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
+h1, h2, .logo { font-family: 'Lilita One', sans-serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+h2 { font-size: 2rem; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* Header dan menu */
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding-block: 16px; }
+.logo { font-size: 1.5rem; text-decoration: none; }
+nav { display: flex; gap: 22px; align-items: center; }
+nav a { text-decoration: none; }
+#menuBtn { display: none; font-size: 1.5rem; background: none; border: 0; cursor: pointer; }
+
+/* Tombol */
+.btn { display: inline-block; background: #1769e0; color: #fff; border: 0; border-radius: 30px; padding: 10px 24px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.gelap { background: #14213d; color: #fff; }
+
+/* Hero dan angka */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; background: #bfe6fb; border-radius: 28px; }
+.hero p { margin: 14px 0 22px; }
+.hero img { border-radius: 20px; width: 100%; max-width: 440px; margin: 0 auto; }
+.angka { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 12px; padding-block: 24px; }
+.angka b { font-size: 1.4rem; color: #1769e0; }
+
+/* Lineup */
+.judul { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.bulat { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #14213d; background: #fff; font-size: 1.4rem; cursor: pointer; }
+.bulat.gelap { background: #14213d; }
+.slider { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; }
+figure { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
+figure img, .foto, .misteri { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; }
+.foto { display: grid; place-content: center; text-align: center; background: #e6ebf3; border: 2px dashed #8aa; }
+.misteri { display: grid; place-items: center; background: #e23b22; color: #ffd21f; font-size: 5rem; font-weight: 700; }
+figcaption { font-weight: 700; padding: 8px 0; text-align: center; }
+
+/* Cara pesan, harga, testimoni */
+.tengah { text-align: center; }
+.langkah { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; margin: 28px 0; }
+.langkah article { background: #f2f5fa; padding: 28px 20px; }
+.langkah .aktif { background: #1769e0; color: #fff; padding-block: 56px; border-radius: 16px; }
+.harga { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.harga > * { background: #fff4bf; border-radius: 18px; padding: 22px; }
+.harga article b { font-size: 1.7rem; }
+
+/* FAQ, form, footer */
+details { border-bottom: 1px solid #ccd5e3; padding: 14px 0; }
+summary { cursor: pointer; font-weight: 700; }
+#daftar { background: #bfe6fb; border-radius: 28px; }
+form { display: grid; gap: 12px; max-width: 420px; margin-top: 16px; }
+input, select { display: block; width: 100%; padding: 10px; border: 1px solid #8aa; border-radius: 8px; font: inherit; }
+#pesan { font-weight: 700; }
+footer { text-align: center; font-size: .9rem; }
+
+/* Tampilan HP */
+@media (max-width: 700px) {
+  #menuBtn { display: block; }
+  nav { display: none; width: 100%; flex-direction: column; padding-top: 12px; }
+  nav.buka { display: flex; }
+  .hero, .langkah, .harga { grid-template-columns: 1fr; }
+  .langkah { gap: 12px; }
+  figure { flex-basis: 75%; }
+}
